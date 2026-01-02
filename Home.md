@@ -1,34 +1,68 @@
-# -------------------------------
 # Docker Installation on AWS (Ubuntu)
-# -------------------------------
 
-# 1. Update package list
+This document explains how to install and configure Docker on an AWS Ubuntu server.
+
+---
+
+## Step 1: Update package list
+Update system packages before installing Docker.
+
+```bash
 sudo apt-get update
+```
 
-# 2. Install Docker
+## Step 2: Install Docker
+Install Docker using the official Ubuntu package.
+
+```bash
 sudo apt-get install -y docker.io
+```
 
-# 3. Check Docker service status
-# Ensure Docker is running (active)
+## Step 3: Check Docker service status
+Ensure Docker service is running and active.
+
+```bash
 sudo systemctl status docker
+```
 
-# 4. Verify Docker installation
-# If permission denied error aaye, neeche ke steps follow karo
+## Step 4: Verify Docker installation
+Run Docker command to check installation. If permission denied error appears, follow the next steps.
+
+```bash
 docker ps
+```
 
-# 5. Check current user
+## Step 5: Check current user
+Check the currently logged-in user.
+
+```bash
 whoami
+```
 
-# 6. Add current user to docker group
-# Isse docker commands sudo ke bina chal sakte hain
+## Step 6: Add current user to Docker group
+This allows running Docker commands without sudo.
+
+```bash
 sudo usermod -aG docker $USER
+```
 
-# 7. Apply group changes without logout
+## Step 7: Apply group changes without logout
+Apply Docker group changes immediately.
+
+```bash
 newgrp docker
+```
 
-# 8. Test Docker again
+## Step 8: Test Docker again
+Verify Docker works without sudo.
+
+```bash
 docker ps
+```
 
-# 9. (Optional) Enable Docker to start on boot
-# Server reboot ke baad Docker automatically start ho jayega
+## Step 9: Enable Docker on system boot
+Ensure Docker starts automatically after server reboot.
+
+```bash
 sudo systemctl enable docker
+```
