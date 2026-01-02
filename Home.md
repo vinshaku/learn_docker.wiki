@@ -1,46 +1,34 @@
-## Docker Installation on AWS (Ubuntu)
+# -------------------------------
+# Docker Installation on AWS (Ubuntu)
+# -------------------------------
 
-### 1. Update package list
-```bash
+# 1. Update package list
 sudo apt-get update
-2. Install Docker
-bash
-Copy code
+
+# 2. Install Docker
 sudo apt-get install -y docker.io
-3. Check Docker service status
-bash
-Copy code
+
+# 3. Check Docker service status
+# Ensure Docker is running (active)
 sudo systemctl status docker
-Ensure Docker is running (active)
 
-4. Verify Docker installation
-bash
-Copy code
+# 4. Verify Docker installation
+# If permission denied error aaye, neeche ke steps follow karo
 docker ps
-If permission denied aaye, to neeche wale steps follow karo
 
-5. Check current user
-bash
-Copy code
+# 5. Check current user
 whoami
-6. Add current user to docker group
-bash
-Copy code
+
+# 6. Add current user to docker group
+# Isse docker commands sudo ke bina chal sakte hain
 sudo usermod -aG docker $USER
-Isse docker commands sudo ke bina chal sakte hain
 
-7. Apply group changes without logout
-bash
-Copy code
+# 7. Apply group changes without logout
 newgrp docker
-8. Test again
-bash
-Copy code
-docker ps
-bash
-Copy code
 
-### Extra tip (optional)
-Agar server reboot ke baad Docker auto-start chahiye:
-```bash
+# 8. Test Docker again
+docker ps
+
+# 9. (Optional) Enable Docker to start on boot
+# Server reboot ke baad Docker automatically start ho jayega
 sudo systemctl enable docker
